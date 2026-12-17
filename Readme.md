@@ -20,20 +20,20 @@ Otherwise, [start with GitHub access](labs/01-foundations/README.md).
   **Fabric workspace** or **Lab 05 PostgreSQL host**. Sign in to Azure, Fabric and the databases
   with that lab account, and to GitHub Copilot with the GitHub account that holds your Copilot seat.
 - **Use one codespace all day.** [Open your codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1)
+  for [this repository](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp)
   with the personal GitHub account you used to join the event. Choose **Resume this codespace**
-  if offered. The event organization pays for its codespaces. The core tools are preinstalled;
-  Lab 01 completes the setup.
+  if offered. The event organization pays for the codespace. Lab 01 checks the preinstalled tools.
 - **Open the folder of your session's lab.** Every lab lives in its own folder under `labs/`: open your
   terminal, Copilot or VS Code **in that lab's folder**, so the lab's own Copilot instructions apply. In a
   codespace, select **File** > **Open Folder…** and enter, for example,
   `/workspaces/agentic-data-bootcamp/labs/05-db-ai-engineering/`.
-- **Sign in with a device code.** Run `az login --use-device-code` in that folder's terminal, or let
-  Copilot run it from the chat when your lab's prompts ask (Lab 06). Open
+- **Sign in with a device code.** Follow the lab's prompt. In Labs 01, 04 and 06, let Copilot
+  start the sign-in from Chat. If a lab asks you to use the terminal, run `az login --use-device-code`. Open
   https://microsoft.com/devicelogin in a private browser window, enter the code and sign in with your
   lab account. Each lab page shows when, and which other sign-ins it needs.
 - **Compute runs during sessions.** To save cost, your F2 capacity is paused and the Lab 05
   PostgreSQL server is stopped outside the sessions; your organizers activate them. Labs 01 and 06
-  don't need active compute. The MicroHack console opens at **08:00 CET** on the event day.
+  don't need an active F2. The MicroHack console opens at **08:00 CET** on the event day.
 - **Your access is read-only in Azure.** You are a Contributor in your own Fabric workspace and can
   use your own lab data, but you cannot change, pause or resize anything in the Azure portal.
 

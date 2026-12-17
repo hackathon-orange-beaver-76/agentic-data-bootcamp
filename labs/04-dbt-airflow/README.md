@@ -8,24 +8,26 @@ then schedule one Airflow build and stop the environment.
 
 ## Work in a GitHub Codespace (recommended)
 
-Reuse the codespace prepared in Lab 01. Open
+[Open or resume your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1).
+If you haven't set it up yet, complete [Lab 01, Challenge 3](../01-foundations/ChallengesCodespaces/challenge-3-install-everything-in-codespace.md) first. Open
 `/workspaces/agentic-data-bootcamp/labs/04-dbt-airflow/` with **File > Open Folder**
 and complete [Challenge 0](challenges/challenge-0-foundation-setup.md) before the
-workshop timer. Use your lab account for Azure and Fabric and keep command
-approval enabled.
+workshop timer. Use your lab account for Azure and Fabric. In Copilot Chat,
+leave **Autopilot** and **Allow all** on in this event codespace.
 
 The route targets 50 minutes after pre-work. Option A's bundled-skill reuse has
 been validated; creating skills or researching with Learn MCP can take longer.
-This is not a claim that the complete timed Airflow route has been validated.
+Challenge 5 has been rehearsed up to the browser attach; the attached scheduled
+build has not yet been verified end to end.
 
 ## Prerequisites
 
 Organizers provide your own workspace on an active dedicated F2, its workspace
 identity, and read access to **DBTSource** for you and that identity. As
-workspace Contributor, you create `dbt_lab_job` in
-[Challenge 3](challenges/challenge-3-dbt-pipeline.md) and `dbt_lab_airflow` with
-its connection in
-[Challenge 5](challenges/challenge-5-airflow-schedule.md#1-create-the-airflow-item-and-attach-its-connection).
+workspace Contributor, you create every lab item yourself. Copilot follows the
+lab's [rules](.github/copilot-instructions.md); the only browser step is
+attaching the Airflow connection in
+[Challenge 5](challenges/challenge-5-airflow-schedule.md#2-attach-the-connection).
 
 Keep DBTSource read-only and leave Labs 02 and 03's items alone. Missing source
 data, identity or access are organizer prerequisites, not instructions to create

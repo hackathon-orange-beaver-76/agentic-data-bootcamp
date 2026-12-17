@@ -37,14 +37,16 @@ and rayfin-getting-started. Verify skill discovery. Reuse existing MCP connectio
 add missing ones without duplicates. Test Microsoft Learn with a docs search, GitHub
 by reading this event repo, and bundled Azure/Foundry servers with read-only calls.
 
-3. Check gh auth status. For Azure and Fabric, confirm my lab account and subscription;
+3. Check gh auth status. Ask before changing GitHub sign-in.
+For Azure and Fabric, confirm my lab account and subscription;
 ask if ambiguous. If needed, run az login --use-device-code and wait for browser sign-in.
 Reuse Azure with fab auth login --azure-cli. Verify fab auth status and fab ls /.
 
-4. Before reporting, retry any pending login once with a fresh device code, only after
-the first attempt ends or expires. For Azure, rerun az login --use-device-code, confirm
-the account and subscription, then repeat Fabric sign-in and verification. Don't retry cancellation
-or access denial. Continue independent checks if blocked.
+4. If a sign-in is still pending, wait until the first attempt ends or expires.
+If still incomplete, retry once with a fresh device code and wait for me to sign in.
+For Azure, rerun az login --use-device-code, confirm my account and subscription,
+then repeat Fabric sign-in and verification. Reuse valid Azure sign-in for Fabric.
+Don't retry cancellation or access denial. Continue independent checks if blocked.
 
 5. Report one table: Component | Version or change | Ready, Pending or Failed |
 Evidence or next action. Include changed paths and reloads. Untested means Pending.
@@ -59,26 +61,5 @@ in the private window from Challenge 2. Enter the code from your own sign-in, th
 Copilot shows **Ready** for the tools, GitHub access, Azure and Fabric lab sign-ins, skills
 and required MCP connections. If a code expires, use the new code from the retry.
 After resolving a **Pending** or **Failed** row, ask: `Recheck only the pending or failed items and update the table.`
-
-<details>
-<summary>Optional: use Copilot CLI instead of Chat</summary>
-
-Open **Terminal** > **New Terminal**. If Copilot CLI needs a GitHub sign-in, run:
-
-```bash
-env -u COPILOT_GITHUB_TOKEN -u GH_TOKEN -u GITHUB_TOKEN copilot login --device-code
-```
-
-Use the verification URL and code shown by the CLI with your personal GitHub account.
-Start the CLI with that saved sign-in:
-
-```bash
-env -u COPILOT_GITHUB_TOKEN -u GH_TOKEN -u GITHUB_TOKEN copilot
-```
-
-Check the account with `/user`, choose a low-cost model with `/model`, then paste
-the same setup prompt. The mode and permissions menu above is for VS Code Chat.
-
-</details>
 
 **Next:** Keep this codespace. [Return to the Lab 01 overview](../README.md).
