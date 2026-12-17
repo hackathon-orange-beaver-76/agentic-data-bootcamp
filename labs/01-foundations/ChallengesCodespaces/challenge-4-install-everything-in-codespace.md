@@ -36,15 +36,15 @@ Prepare this GitHub Codespace for the Agentic Data Bootcamp.
 Execute setup, not just instructions. Keep responses brief.
 
 Rules
-- Inspect existing tools, authentication, skills and MCP connections first.
-- Install only missing or incompatible components; avoid duplicate installs.
-- Use current official documentation and Linux-compatible installation methods.
-- Keep command approval enabled. Use non-interactive installation flags,
-  but pause for authentication or required choices.
-- Preserve existing files and settings. Do not commit, push, deploy resources,
-  or store passwords, TAPs or tokens in repository files.
 
-1. Tools
+Inspect existing tools, authentication, skills and MCP connections first.
+Install only missing or incompatible components; avoid duplicate installs.
+Use current official documentation and Linux-compatible installation methods.
+Keep command approval enabled. Use non-interactive installation flags,
+but pause for authentication or required choices.
+Preserve existing files and settings. Do not commit, push, deploy resources,
+or store passwords, TAPs or tokens in repository files.
+Tools
 Verify Git, Node.js, npm, npx, Python, Azure CLI and GitHub CLI.
 Use Node.js 24 for this bootcamp, preferably through an existing nvm install.
 Use Python 3.13 in a workspace .venv without replacing system Python or
@@ -53,46 +53,46 @@ Install ms-fabric-cli into that environment.
 Install Rayfin CLI using its official documentation; do not initialize an app.
 Verify each tool using the intended executable and runtime.
 
-2. Authentication
+Authentication
 Use my personal GitHub account for GitHub/Copilot and my bootcamp lab account
 for Azure/Fabric. Never ask me to paste credentials into chat.
-- Check gh auth status; reuse Codespaces authentication if sufficient.
-  Ask before changing GitHub authentication.
-- Check the Azure identity and subscription. If needed, run
-  az login --use-device-code.
-  Have me complete Microsoft sign-in in a private browser window.
-  Ask which subscription to use if ambiguous.
-- Reuse Azure authentication with fab auth login --azure-cli.
-  Verify fab auth status and workspace access with fab ls.
-Do not treat an existing login as proof that the correct account is active.
 
-3. Skills and MCP
+Check gh auth status; reuse Codespaces authentication if sufficient.
+Ask before changing GitHub authentication.
+Check the Azure identity and subscription. If needed, run
+az login --use-device-code.
+Have me complete Microsoft sign-in in a private browser window.
+Ask which subscription to use if ambiguous.
+Reuse Azure authentication with fab auth login --azure-cli.
+Verify fab auth status and workspace access with fab ls.
+Do not treat an existing login as proof that the correct account is active.
+Skills and MCP
 Configure only the Copilot host used by this session.
 Reuse available integrations before installing anything.
-
 Required guidance:
-- Azure Skills, including its bundled Microsoft Foundry skill.
-- Skills for Fabric.
-- Rayfin getting-started skill.
 
+Azure Skills, including its bundled Microsoft Foundry skill.
+Skills for Fabric.
+Rayfin getting-started skill.
 Required MCP connections:
-- Microsoft Learn.
-- GitHub.
-- Azure/Foundry connections supplied by the Azure plugin.
 
+Microsoft Learn.
+GitHub.
+Azure/Foundry connections supplied by the Azure plugin.
 Use supported host-specific installation methods. Merge configuration;
 do not overwrite it or duplicate bundled MCP servers.
 Verify skill discovery and a harmless read-only MCP call for each connection.
 If a reload is required, report exactly what to reload and mark validation
 pending rather than claiming success.
 
-4. Report
+Report
 Return one table:
 Component | Version | Change | Verification | Remaining action
-
 Include changed file paths, authentication/access failures, and anything
 that must be restored after a Codespaces rebuild.
 Stop on blockers; do not hide failures or claim untested components work.
+
+If the az auth is still pending then give the user the possibility to log on again.
 ````
 
 
