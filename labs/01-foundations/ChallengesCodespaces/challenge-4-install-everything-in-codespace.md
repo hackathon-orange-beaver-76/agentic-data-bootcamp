@@ -9,32 +9,9 @@
 ## Steps
 
 ### 1. Open Copilot in your codespace
-Choose **one** of the options:
 
-**Option A – Copilot Chat in VS Code (easiest)**
 1. Open the **Copilot Chat** panel (`Ctrl+Alt+I`, or the Copilot icon at the top).
 2. Switch the mode to **Agent**.
-
-**Option B – GitHub Copilot CLI in the terminal**
-```bash
-npm install -g @github/copilot --registry=https://packagefeedproxy.microsoft.io/npm/
-env -u COPILOT_GITHUB_TOKEN -u GH_TOKEN -u GITHUB_TOKEN copilot login --device-code
-```
-Open the verification URL displayed in the terminal (for GitHub.com,
-**https://github.com/login/device**) in your own browser. Check that you are signed
-in with your bootcamp GitHub account, enter the one-time code, and authorize
-GitHub Copilot CLI. Wait for the terminal to confirm sign-in.
-
-Start Copilot with your saved device-code sign-in:
-
-```bash
-env -u COPILOT_GITHUB_TOKEN -u GH_TOKEN -u GITHUB_TOKEN copilot
-```
-
-The `env -u` options remove token overrides only for these commands; they do not
-delete the codespace's GitHub tokens. Inside Copilot, use `/user` to check the
-account. If using `/login` instead, explicitly select **Sign in with a device code**,
-not the browser/localhost callback flow.
 
 ### 2. Have your lab account ready
 You need the **Entra ID Username** and **Entra ID TAP** from Challenge 1 when Copilot asks you to sign in to Azure and Fabric.
