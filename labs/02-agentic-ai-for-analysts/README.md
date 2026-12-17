@@ -51,11 +51,11 @@ You need the tools from the **Agentic AI Foundations** session. Check them with:
 
 Sign in to every tool with your **lab account**, not your company account.
 
-Open a terminal in this lab's folder, `labs/02-agentic-ai-for-analysts`, from the extracted Student ZIP of the bootcamp. You don't install any Copilot plugins yourself: the lab folder tells Copilot to use the tested version of the Fabric skills here (`.github/copilot/settings.json`), without changing your other projects. Copilot reads those settings from the root of a Git repository, so if you cloned the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp) instead, copy this folder out of the clone first (for example `cp -R labs/02-agentic-ai-for-analysts ~/agentic-ai-for-analysts`) and work in the copy.
+Open a terminal in this lab's folder, `labs/02-agentic-ai-for-analysts`, from the extracted Student ZIP of the bootcamp. You don't install any Copilot plugins yourself: the lab folder tells Copilot to use the tested version of the Fabric skills here (`.github/copilot/settings.json`), without changing your other projects. Copilot reads those settings from the root of a Git repository, so if you cloned the [bootcamp repository](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp) instead, copy this folder out of the clone first (for example `cp -R labs/02-agentic-ai-for-analysts ~/agentic-ai-for-analysts`) and work in the copy.
 
 **In a GitHub Codespace** (recommended: every tool in the table is preinstalled) the same applies, because a codespace is a clone:
 
-1. On the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp), select **Code** > **Codespaces** > **Create codespace on main** and wait until the setup finishes.
+1. [Open your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1). Select **Resume this codespace** if offered.
 2. In its terminal, copy this lab's folder out of the clone and open the copy:
 
    ```bash

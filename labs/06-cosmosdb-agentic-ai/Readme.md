@@ -23,7 +23,7 @@ Build **Summit & Spoke**, an outdoor and bike store website with an AI gear expe
 
 ## Prerequisites
 
-- A GitHub Codespace of the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp) (recommended; it runs in your browser, with GitHub Copilot, Live Server and the Azure CLI preinstalled), or Visual Studio Code on your own machine with GitHub Copilot (agent mode), the Live Server extension (`ritwickdey.LiveServer`) and the Azure CLI.
+- Your [event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1) (recommended; it runs in your browser, with GitHub Copilot, Live Server and the Azure CLI preinstalled), or Visual Studio Code on your own machine with GitHub Copilot (agent mode), the Live Server extension (`ritwickdey.LiveServer`) and the Azure CLI.
 - The hackathon account and Temporary Access Pass from your lab dashboard.
 - The values from your lab dashboard (none are secrets), which you fill in `bootcamp_chatapp/connection.txt`:
 

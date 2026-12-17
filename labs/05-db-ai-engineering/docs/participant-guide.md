@@ -17,8 +17,8 @@ SQL Database wakes up by itself on your first login, which can take a minute.
 
 ## Before the session (15 minutes)
 
-**Quickest: a GitHub Codespace.** On the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp),
-select **Code** > **Codespaces** > **Create codespace on main** and wait until the setup finishes. Then
+**Quickest: a GitHub Codespace.** [Open your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1).
+Select **Resume this codespace** if offered. Then
 select **File** > **Open Folder…**, enter `/workspaces/agentic-data-bootcamp/labs/05-db-ai-engineering/`
 and select **OK**. The extensions, the Azure CLI, GitHub Copilot CLI and the Python packages for the
 proof script are preinstalled, so skip the steps below.
@@ -32,14 +32,14 @@ proof script are preinstalled, so skip the steps below.
    [GitHub Copilot CLI](https://docs.github.com/copilot/how-tos/set-up/install-copilot-cli).
 3. Optional, for the Cosmos DB proof script: Python 3.11 or later.
 4. Open this lab's folder, `labs/05-db-ai-engineering`, in VS Code: from the extracted Student ZIP of the
-   bootcamp, or from a clone of the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp).
+   bootcamp, or from a clone of the [bootcamp repository](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp).
    Open the lab folder itself, not the bootcamp root, so VS Code and Copilot use this lab's settings.
 
-Sign in to GitHub Copilot with your own GitHub account, the one your organizers enabled. Create the codespace with that account too.
+Use the same personal GitHub account for Copilot and your event codespace.
 
 ## Sign in to the lab
 
-Use the **lab account** shown on your lab dashboard (user name and password), not your company account.
+Use the **Entra ID Username** and **Entra ID TAP** on the MicroHack **Credentials** tab, not your company account.
 
 1. **Azure CLI:** in a terminal in this lab's folder, run `az login --use-device-code`. Open
    https://microsoft.com/devicelogin in a private browser window, enter the code and sign in with the lab account.

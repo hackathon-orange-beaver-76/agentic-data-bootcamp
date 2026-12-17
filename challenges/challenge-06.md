@@ -15,15 +15,13 @@ Any time. Your Cosmos DB and Foundry accounts are pay-per-use and need no activa
 
 ## Actions
 
-Open a GitHub Codespace (recommended: every tool is preinstalled): on the
-[bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp) select **Code** →
-**Codespaces** → **Create codespace on main** and open the folder
+[Open or resume your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1) and open the folder
 `/workspaces/agentic-data-bootcamp/labs/06-cosmosdb-agentic-ai/` (**File** → **Open Folder…**). You need
 no terminal: in prompt 02, Copilot starts the Azure sign-in with a device code from the chat, and you sign in
 with your lab account and Temporary Access Pass.
 On your own machine, download and extract the Student ZIP instead and open the same lab folder in VS Code.
 Then open the [lab overview](../labs/06-cosmosdb-agentic-ai/Readme.md)
-([online](https://github.com/Natethebuilder/agentic-data-bootcamp/blob/main/labs/06-cosmosdb-agentic-ai/Readme.md))
+([online](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/06-cosmosdb-agentic-ai/Readme.md))
 and work through its challenges:
 
 1. [Connect to Cosmos DB and Foundry](../labs/06-cosmosdb-agentic-ai/challenges/challenge-01.md)

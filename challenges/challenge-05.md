@@ -18,8 +18,8 @@ shared and read-only for you, so nothing you try can break them.
 
 Follow the [participant guide](../labs/05-db-ai-engineering/docs/participant-guide.md) at
 `labs/05-db-ai-engineering/docs/participant-guide.md`
-([online](https://github.com/Natethebuilder/agentic-data-bootcamp/blob/main/labs/05-db-ai-engineering/docs/participant-guide.md)).
-Recommended: create a GitHub Codespace on main (tools preinstalled) and open the folder
+([online](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/05-db-ai-engineering/docs/participant-guide.md)).
+[Open or resume your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1) and open the folder
 `/workspaces/agentic-data-bootcamp/labs/05-db-ai-engineering/` with **File** > **Open Folder…**;
 or open the `labs/05-db-ai-engineering` folder from the extracted Student ZIP in VS Code. Then sign in
 with `az login --use-device-code` and your lab account.

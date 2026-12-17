@@ -4,11 +4,11 @@
 
 ## Goal
 
-Set up VS Code with GitHub Copilot, agree on the guardrails in the constitution and verify that you can reach your own Cosmos DB account and Foundry model endpoint with your Entra identity. All materials are in the lab folder `labs/06-cosmosdb-agentic-ai` of the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp/tree/main/labs/06-cosmosdb-agentic-ai) and the Student ZIP. Full code can also be found in https://github.com/rebremer/agentic-ai-bootcamp-cosmosdb.
+Set up VS Code with GitHub Copilot, agree on the guardrails in the constitution and verify that you can reach your own Cosmos DB account and Foundry model endpoint with your Entra identity. All materials are in the [lab folder](../) `labs/06-cosmosdb-agentic-ai` in this repository and the Student ZIP. Full code can also be found in https://github.com/rebremer/agentic-ai-bootcamp-cosmosdb.
 
 We recommend running this hackathon in a GitHub Codespace (Visual Studio Code in your browser), with GitHub Copilot, Live Server and the Azure CLI preinstalled:
 
-1. On the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp), select **Code** > **Codespaces** > **Create codespace on main** and wait for setup to finish.
+1. [Open your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1). Select **Resume this codespace** if offered.
 2. Select **File** > **Open Folder…**, enter `/workspaces/agentic-data-bootcamp/labs/06-cosmosdb-agentic-ai/` and select **OK**. Copilot reads the constitution in `.github` only when this lab folder is open.
 
 Without a Codespace, open the same lab folder from the Student ZIP in Visual Studio Code on your own machine, with GitHub Copilot and the Azure CLI installed. The steps below prepare your Visual Studio Code.

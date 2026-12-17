@@ -11,35 +11,29 @@ semantic model, then prove one scheduled Airflow build and shut its compute down
 
 ## When it runs
 
-During the Lab 04 session, while your organizers have your dedicated **F2**
-capacity active. Complete Lab 01 and Lab 04's Challenge 0 first. The workshop
-targets **50 minutes after pre-work**; this is a target, not a verified completion
-time.
+Run Lab 04 during your session, when your **F2** capacity is active.
+Allow about **50 minutes after pre-work** with Option A (bundled skills).
 
 Use your own `agentic-data-labuser-...` workspace, shared with Labs 02 and 03.
-Leave their items alone and keep **DBTSource read-only**. Organizers give you and
-your workspace identity read access to DBTSource. As workspace Contributor, you
-create `dbt_lab_job`, `dbt_lab_airflow` and its workspace-identity connection
-with Copilot; attaching that connection to the Airflow job is the one browser
-step. If source access or the identity is missing, ask the organizer rather
-than creating replacement source data or changing permissions.
+Leave their items alone and keep **DBTSource read-only**. You and your workspace
+identity both need read access. If either is missing, ask the organizer.
 
 ## Actions
 
-**[Open Lab 04: workshop overview and challenge route](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/README.md).**
-These links open the actual lab pages on GitHub, outside this portal; use the
-challenge route, not the old notebook or project-ZIP instructions.
+**Before the timer:** If you haven't prepared your codespace, complete
+[Lab 01, Challenge 3](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/01-foundations/ChallengesCodespaces/challenge-3-install-everything-in-codespace.md) once.
+[Open or resume your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1).
+Select **File** > **Open Folder…** and enter `/workspaces/agentic-data-bootcamp/labs/04-dbt-airflow/`.
+Run [Challenge 0: tools, sign-in and workspace access](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/challenge-0-foundation-setup.md).
 
-Before the timer, reuse your Lab 01 Codespace, open
-`/workspaces/agentic-data-bootcamp/labs/04-dbt-airflow/`, and complete
-[Challenge 0: tools, sign-in and workspace access](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/challenge-0-foundation-setup.md).
-Then follow the prompts and success checks in order:
+Follow the [Lab 04 overview](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/README.md)
+and run the prompts in order:
 
 1. [Choose your dbt guidance: reuse skills, create skills or use Learn MCP](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/challenge-1-dbt-skills.md).
 2. [Create your Lakehouse and one schema shortcut](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/challenge-2-lakehouse-and-shortcuts.md).
 3. [Build and test the star schema](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/challenge-3-dbt-pipeline.md).
 4. [Create and verify the Direct Lake semantic model](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/challenge-4-semantic-model.md).
-5. [Schedule one Airflow build, then stop the environment](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/challenge-5-airflow-schedule.md).
+5. [Schedule one Airflow build, then stop the environment](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/04-dbt-airflow/challenges/challenge-5-airflow-schedule.md). When Copilot asks, open **dbt_lab_airflow → All available connections** and select **+** next to `dbt_lab_<suffix>`. Tell Copilot you attached it.
 
 Sequence compute: dbt, then model refresh, then Airflow. Keep threads at 1,
 full refresh off and native dbt scheduling off. Run one interactive build and

@@ -10,12 +10,11 @@ prove you can reach your Fabric data.
 
 ## Prompt
 
-Start with the [Foundations Codespaces prompt](../../01-foundations/ChallengesCodespaces/challenge-4-install-everything-in-codespace.md#-the-prompt-adjusted-for-github-codespaces), adding this override:
+Complete [Lab 01, Challenge 3](../../01-foundations/ChallengesCodespaces/challenge-3-install-everything-in-codespace.md#prompt) once. In the Lab 04 folder, use this prompt:
 
 ```text
-For Lab 04, check Git, Azure CLI, a JSON tool and my Copilot client; keep
-command approval on. Skip other clients, Rayfin and local dbt, Spark or
-Airflow: compute runs in Fabric.
+For Lab 04, check Git, Azure CLI, a JSON tool and my Copilot client.
+Skip other clients, Rayfin and local dbt, Spark or Airflow: compute runs in Fabric.
 Sign me in with az login --use-device-code --allow-no-subscriptions. I enter
 my TAP on Microsoft's page myself.
 Then show my account and tenant, my agentic-data-labuser- workspace and

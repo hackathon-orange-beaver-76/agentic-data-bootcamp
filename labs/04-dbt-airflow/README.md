@@ -8,11 +8,12 @@ then schedule one Airflow build and stop the environment.
 
 ## Work in a GitHub Codespace (recommended)
 
-Reuse the codespace prepared in Lab 01. Open
+[Open or resume your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1).
+If you haven't set it up yet, complete [Lab 01, Challenge 3](../01-foundations/ChallengesCodespaces/challenge-3-install-everything-in-codespace.md) first. Open
 `/workspaces/agentic-data-bootcamp/labs/04-dbt-airflow/` with **File > Open Folder**
 and complete [Challenge 0](challenges/challenge-0-foundation-setup.md) before the
-workshop timer. Use your lab account for Azure and Fabric and keep command
-approval enabled.
+workshop timer. Use your lab account for Azure and Fabric. In Copilot Chat,
+leave **Autopilot** and **Allow all** on in this event codespace.
 
 The route targets 50 minutes after pre-work. Option A's bundled-skill reuse has
 been validated; creating skills or researching with Learn MCP can take longer.

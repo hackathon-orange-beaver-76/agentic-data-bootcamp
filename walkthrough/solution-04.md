@@ -2,20 +2,25 @@
 
 **[Home](../Readme.md)** - [Previous Solution](solution-03.md) - [Next Solution](solution-05.md)
 
-Follow the [challenge route](../labs/04-dbt-airflow/challenges/README.md), not the
-removed notebook/project-ZIP workflow. These are acceptance checks, not a claim
-that every participant run or the complete Airflow route has been validated.
+[Open or resume the event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1)
+you prepared in [Lab 01, Challenge 3](../labs/01-foundations/ChallengesCodespaces/challenge-3-install-everything-in-codespace.md).
+Use **File > Open Folder…** to open `/workspaces/agentic-data-bootcamp/labs/04-dbt-airflow/`.
+Follow the [Lab 04 route](../labs/04-dbt-airflow/challenges/README.md) and compare your results below.
 
 ## Expected results
 
 | Challenge | Check |
 | --- | --- |
-| [0: Preparation](../labs/04-dbt-airflow/challenges/challenge-0-foundation-setup.md) | The lab account can access its actual participant workspace and read-only DBTSource. |
+| [0: Preparation](../labs/04-dbt-airflow/challenges/challenge-0-foundation-setup.md) | Your lab account is a **Contributor** in your `agentic-data-labuser-…` workspace, its F2 is active and you can read **DBTSource**. |
 | [1: Guidance](../labs/04-dbt-airflow/challenges/challenge-1-dbt-skills.md) | A: both precreated skills are discoverable; B: reviewed custom skills are discoverable; C: Microsoft Learn MCP returns current sources. All routes distinguish Lakehouse `dbt-fabricspark` from Warehouse `dbt-fabric`. |
 | [2: Source shortcut](../labs/04-dbt-airflow/challenges/challenge-2-lakehouse-and-shortcuts.md) | One schema shortcut in `dbt_lab_lakehouse`, `Tables/source` to DBTSource `Tables/dbo`, exposes 5 customers, 5 products and 10 orders. Keys reconcile and source sales total 6423.00. No data is copied into replacement seed tables. |
 | [3: Native dbt](../labs/04-dbt-airflow/challenges/challenge-3-dbt-pipeline.md) | One completed unfiltered build in `dbt_lab_job`: 6 successful Delta models in `dbo` and 6 passing key tests. SQL reconciles counts and sales of 6423.00; there are no orphan fact keys or order-multiplying joins. |
 | [4: Direct Lake](../labs/04-dbt-airflow/challenges/challenge-4-semantic-model.md) | `dbt_lab_model` refreshes successfully. The two dimension relationships filter the fact; DAX `[Total Sales]` is 6423.00 and `COUNTROWS('fct_sales')` is 10. Overall and filtered results agree with SQL. |
 | [5: Airflow](../labs/04-dbt-airflow/challenges/challenge-5-airflow-schedule.md) | The DAG's result file shows one **scheduled** `@once` run with `run_dbt_build` successful, and `dbt_lab_job` has exactly one additional successful build (6 models, 6 tests). The DAG has **paused itself**, the environment is **Stopped**, and no dbt run remains active. |
+
+In [Challenge 5, step 2](../labs/04-dbt-airflow/challenges/challenge-5-airflow-schedule.md#2-attach-the-connection),
+open **dbt_lab_airflow → All available connections** and select **+** next to `dbt_lab_<suffix>`
+within 15 minutes. Tell Copilot you attached it and run the final monitoring and shutdown prompt.
 
 Record actual workspace/item IDs, job run IDs and terminal outcomes, never tokens
 or TAPs. A saved definition, uploaded DAG or HTTP 202 is not proof of success.
