@@ -50,6 +50,8 @@ Don't retry cancellation or access denial. Continue independent checks if blocke
 
 5. Report one table: Component | Version or change | Ready, Pending or Failed |
 Evidence or next action. Include changed paths and reloads. Untested means Pending.
+
+6. If the report shows a pending sign in, then give the user a chance to sign in again use --use-device-code
 ```
 
 When Azure asks you to sign in, open [Microsoft device sign-in](https://microsoft.com/devicelogin)
