@@ -36,11 +36,9 @@ The values the labs ask for are on your dashboard:
 
 ## Actions
 
-* Get the lab files. Recommended: on the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp), select
-  **Code** > **Codespaces** > **Create codespace on main**. The codespace has every lab's tools preinstalled; for each session, select
-  **File** > **Open Folder…** and open that lab's folder, for example
-  `/workspaces/agentic-data-bootcamp/labs/05-db-ai-engineering/`. Alternatively, download and extract
-  the Student ZIP or clone the repository. Each lab is a folder under `labs/`.
+* Follow [Lab 01](challenge-01.md) to set up your accounts and
+  [open or resume your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1).
+  Reuse it for every lab. Select **File** > **Open Folder…** to switch to each lab's folder.
 * Open your **Fabric workspace URL** in a private browser window and sign in with your lab account.
   The workspace may be empty or hold items from labs you already did.
 * Optional: in a terminal, run `az login --use-device-code` (open https://microsoft.com/devicelogin in a private browser window, enter the code and sign in with your lab account). You have read-only access to your own
@@ -55,4 +53,4 @@ The values the labs ask for are on your dashboard:
 
 Lab 00 is the console deployment itself; it needs no configuration. Its runbook covers the console
 schedule, activation and pausing with the Azure CLI, cost and cleanup:
-[labautomation/README.md](https://github.com/Natethebuilder/agentic-data-bootcamp/blob/main/labautomation/README.md).
+[labautomation/README.md](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labautomation/README.md).

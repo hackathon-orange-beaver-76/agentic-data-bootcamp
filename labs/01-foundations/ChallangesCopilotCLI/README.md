@@ -1,8 +1,11 @@
-# Lab 01: Foundations
+# Lab 01: Optional local installation
+
+Working in your browser? Use [Challenge 3: prepare your codespace with Copilot](../ChallengesCodespaces/challenge-3-install-everything-in-codespace.md) instead.
 
 Prepare your own machine for the rest of the bootcamp: PowerShell 7, Node.js, GitHub Copilot CLI,
 and then, with Copilot's help, the Azure CLI, GitHub CLI, Fabric and Rayfin tooling, AI skills and
-MCP servers that the later labs use. This lab needs no Azure resources and runs at any time.
+MCP servers that the later labs use. You can install locally at any time;
+lab sign-in requires event-day credentials.
 
 **Accounts:** sign in to GitHub Copilot with the GitHub account that holds the Copilot seat your
 organizers arranged (AI credits are provided). Sign in to the Azure CLI and the Fabric CLI with the
@@ -28,27 +31,6 @@ The installer ([installCopilot.ps1](installCopilot.ps1)) will:
 On macOS or Linux, install [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell),
 [Node.js 24 LTS](https://nodejs.org) and GitHub Copilot CLI (`npm install -g @github/copilot`) yourself,
 then start `copilot` in an empty working folder.
-
-## ☁️ Or use a GitHub Codespace
-
-Prefer not to install anything locally? A codespace of the bootcamp repository comes with Node.js 24,
-Python 3.13, PowerShell 7, GitHub Copilot CLI, the Azure CLI, the GitHub CLI and the Fabric CLI
-preinstalled, and the same codespace works for every other lab.
-
-1. On the [bootcamp repository](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp), select
-   **Code** > **Codespaces** > **Create codespace on main**, signed in to GitHub with the account that
-   holds your Copilot seat, and wait until the setup finishes.
-2. Select **File** > **Open Folder…**, enter `/workspaces/agentic-data-bootcamp/labs/01-foundations/ChallangesCopilotCLI/`
-   and select **OK**.
-3. Open a terminal (**Terminal** > **New Terminal**) and sign in to Azure with the lab account:
-
-   ```bash
-   az login --use-device-code
-   ```
-
-   Open https://microsoft.com/devicelogin in a private browser window, enter the code and sign in with
-   the lab account from your dashboard.
-4. Start `copilot` in the terminal and continue below. If Copilot is already signed in, you can skip `/login`.
 
 ## Open copilot
 Login to copilot:

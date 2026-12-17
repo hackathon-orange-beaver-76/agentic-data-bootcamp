@@ -8,11 +8,11 @@ Copilot needs working tools and your lab identity. A successful Azure login alon
 
 ## Prompt
 
-Start with the [Foundations Codespaces prompt](../../01-foundations/ChallengesCodespaces/challenge-4-install-everything-in-codespace.md#-the-prompt-adjusted-for-github-codespaces), adding this override:
+Complete [Lab 01, Challenge 3](../../01-foundations/ChallengesCodespaces/challenge-3-install-everything-in-codespace.md#prompt) once. In the Lab 04 folder, use this prompt:
 
 ```text
 For Lab 04, inspect and reuse Git, Azure CLI, a JSON tool and my Copilot client.
-Keep command approval on. Skip other clients, Rayfin, and local dbt/Spark/Airflow:
+Skip other clients, Rayfin, and local dbt/Spark/Airflow:
 compute runs in Fabric. Use Microsoft Learn MCP if exposed, otherwise official docs.
 Authenticate with az login --use-device-code --allow-no-subscriptions.
 Never put my TAP or tokens in commands/files; I enter the TAP on Microsoft's page.

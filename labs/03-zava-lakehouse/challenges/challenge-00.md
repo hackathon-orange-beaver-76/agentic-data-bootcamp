@@ -16,9 +16,9 @@ Choose one option. Both end with Copilot running in this lab's folder, with the 
 
 ### Option A (recommended): a GitHub Codespace
 
-A Codespace has every bootcamp tool preinstalled (Azure CLI, GitHub Copilot CLI, Python, Fabric CLI), so you install nothing on your own machine.
+Use the same codespace as Lab 01. Nothing needs to be installed on your own machine.
 
-1. On the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp), select **Code** → **Codespaces** → **Create codespace on main** and wait for setup to finish.
+1. [Open your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1). Select **Resume this codespace** if offered.
 2. Select **File** → **Open Folder…**, enter `/workspaces/agentic-data-bootcamp/labs/03-zava-lakehouse/` and select **OK**. Copilot reads this lab's instructions only when you work from this folder.
 3. Open a terminal (**Terminal** → **New Terminal**) and sign in to Azure with the lab account from your dashboard:
 
@@ -67,10 +67,10 @@ Run these steps in a terminal (PowerShell on Windows, Terminal on macOS).
    copilot version
    ```
 
-2. **Get the lab files.** Download and extract the Student ZIP, or clone the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp), and go into this lab's folder, `labs/03-zava-lakehouse`. Stay in this folder for the whole lab.
+2. **Get the lab files.** Download and extract the Student ZIP, or clone the [bootcamp repository](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp), and go into this lab's folder, `labs/03-zava-lakehouse`. Stay in this folder for the whole lab.
 
    ```text
-   git clone https://github.com/Natethebuilder/agentic-data-bootcamp.git
+   git clone https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp.git
    cd agentic-data-bootcamp/labs/03-zava-lakehouse
    ```
 

@@ -3,5 +3,5 @@
 **[Home](../Readme.md)** - [Next Solution](solution-01.md)
 
 There is nothing to solve: Lab 00 is the organizers' provisioning. Organizers follow the
-[Lab 00 runbook](https://github.com/Natethebuilder/agentic-data-bootcamp/blob/main/labautomation/README.md)
+[Lab 00 runbook](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labautomation/README.md)
 for deployment, activation, pausing and cleanup.

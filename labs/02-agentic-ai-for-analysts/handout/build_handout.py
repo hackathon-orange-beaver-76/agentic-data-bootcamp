@@ -41,7 +41,7 @@ DEFAULT_EVENT = "Agentic Data Engineering Winter Bootcamp"
 # Participants can open only the public copy. In the Agentic Data Bootcamp the lab lives in a
 # subfolder of the bootcamp repository (the lab's original public repository was
 # https://github.com/zeeshanalik/agentic-ai-analysts-consuming-data).
-PUBLIC_REPO_URL = "https://github.com/Natethebuilder/agentic-data-bootcamp"
+PUBLIC_REPO_URL = "https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp"
 LAB_PATH = "labs/02-agentic-ai-for-analysts"
 ARROW = "──►"
 BROWSERS = [

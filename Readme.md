@@ -8,6 +8,9 @@ others at your own pace.
 **Free · AI credits provided.** Your organizers provide the Azure and Fabric environment, a
 Microsoft 365 E5 licence for your lab account, and a GitHub Copilot seat with AI credits.
 
+**Already followed the email?** Go straight to [Lab 01, Challenge 3: prepare your codespace with Copilot](labs/01-foundations/ChallengesCodespaces/challenge-3-install-everything-in-codespace.md).
+Otherwise, [start with GitHub access](labs/01-foundations/README.md).
+
 ## How it works
 
 - **Lab 00 has already prepared your environment.** It gave you your own Fabric workspace on your
@@ -16,12 +19,10 @@ Microsoft 365 E5 licence for your lab account, and a GitHub Copilot seat with AI
 - **Your lab dashboard** shows your lab account and every value the labs ask for, such as
   **Fabric workspace** or **Lab 05 PostgreSQL host**. Sign in to Azure, Fabric and the databases
   with that lab account, and to GitHub Copilot with the GitHub account that holds your Copilot seat.
-- **Work in a GitHub Codespace (recommended).** On
-  [this repository](https://github.com/Natethebuilder/agentic-data-bootcamp), select **Code** >
-  **Codespaces** > **Create codespace on main**. The codespace has every lab's tools preinstalled:
-  GitHub Copilot CLI, the Azure, Fabric and GitHub CLIs, Python, Node.js, PowerShell and the VS Code
-  extensions the labs use. It runs on your own GitHub account's Codespaces usage, which includes a free
-  monthly quota. Alternatively, use the Student ZIP linked on the first lab page or clone this repository.
+- **Use one codespace all day.** [Open your codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1)
+  with the personal GitHub account you used to join the event. Choose **Resume this codespace**
+  if offered. The event organization pays for its codespaces. The core tools are preinstalled;
+  Lab 01 completes the setup.
 - **Open the folder of your session's lab.** Every lab lives in its own folder under `labs/`: open your
   terminal, Copilot or VS Code **in that lab's folder**, so the lab's own Copilot instructions apply. In a
   codespace, select **File** > **Open Folder…** and enter, for example,
@@ -32,7 +33,7 @@ Microsoft 365 E5 licence for your lab account, and a GitHub Copilot seat with AI
   lab account. Each lab page shows when, and which other sign-ins it needs.
 - **Compute runs during sessions.** To save cost, your F2 capacity is paused and the Lab 05
   PostgreSQL server is stopped outside the sessions; your organizers activate them. Labs 01 and 06
-  work at any time.
+  don't need active compute. The MicroHack console opens at **08:00 CET** on the event day.
 - **Your access is read-only in Azure.** You are a Contributor in your own Fabric workspace and can
   use your own lab data, but you cannot change, pause or resize anything in the Azure portal.
 
@@ -53,8 +54,8 @@ Sessions run in CET (UTC+1).
 
 ## Labs
 
-0. [Lab 00: Your bootcamp environment](challenges/challenge-00.md) **<- Start here**
-1. [Lab 01: Foundations](challenges/challenge-01.md)
+0. [Lab 00: Your bootcamp environment](challenges/challenge-00.md)
+1. [Lab 01: Foundations](challenges/challenge-01.md) **<- Start here**
 2. [Lab 02: Agentic AI for analysts](challenges/challenge-02.md)
 3. [Lab 03: Zava lakehouse](challenges/challenge-03.md)
 4. [Lab 04: Sales pipeline with dbt and Airflow](challenges/challenge-04.md)

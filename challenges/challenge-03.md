@@ -13,15 +13,20 @@ lakehouse, or put a semantic model and Fabric IQ on top.
 ## When it runs
 
 During its session, while your organizers have your F2 capacity active; the optional challenges
-need the active capacity too. A GitHub Codespace has every tool preinstalled; on your own machine
-you need the tools from Lab 01. Lab 03 uses the same workspace as Labs 02 and 04 and creates only
+need the active capacity too. Use the tools from Lab 01. Lab 03 uses the same workspace as Labs 02 and 04 and creates only
 its own items (`lh_bootcamp`, `nb_bootcamp_bronze`, `nb_bootcamp_silver`, `nb_bootcamp_gold`,
 `pl_bootcamp_build` and, in the optional challenges, `nb_bootcamp_mlv`, `osmos_*`,
 `sm_bootcamp_sales` and `rpt_bootcamp_sales`).
 
 ## Actions
 
-Open a GitHub Codespace (recommended: every tool is preinstalled): on the [bootcamp repository](https://github.com/Natethebuilder/agentic-data-bootcamp) select **Code** → **Codespaces** → **Create codespace on main**, open the folder `/workspaces/agentic-data-bootcamp/labs/03-zava-lakehouse/` (**File** → **Open Folder…**) and sign in to Azure in its terminal with `az login --use-device-code` and your lab account. On your own machine, download and extract the Student ZIP instead and open the same lab folder. Then open the [lab overview](../labs/03-zava-lakehouse/Readme.md) ([online](https://github.com/Natethebuilder/agentic-data-bootcamp/blob/main/labs/03-zava-lakehouse/Readme.md)), start Copilot **in that lab folder** and work through its challenges in order:
+[Open or resume your event codespace](https://codespaces.new/hackathon-orange-beaver-76/agentic-data-bootcamp?quickstart=1).
+Use **File** → **Open Folder…** to open `/workspaces/agentic-data-bootcamp/labs/03-zava-lakehouse/`
+and sign in to Azure in its terminal with `az login --use-device-code` and your lab account.
+On your own machine, open the same folder in the extracted Student ZIP instead.
+Open the [lab overview](../labs/03-zava-lakehouse/Readme.md)
+([online](https://github.com/hackathon-orange-beaver-76/agentic-data-bootcamp/blob/main/labs/03-zava-lakehouse/Readme.md)),
+start Copilot **in that lab folder** and work through its challenges in order:
 
 * [Challenge 00: Get ready](../labs/03-zava-lakehouse/challenges/challenge-00.md): your Codespace or
   laptop, the Fabric skills for Copilot, sign-in and a read-only access check.
