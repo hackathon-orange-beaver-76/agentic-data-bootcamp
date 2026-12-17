@@ -11,6 +11,7 @@ Your dbt models write their own Delta tables later.
 
 ```text
 Use my workspace; DBTSource is read-only.
+Create lakehouse dbt_lab_lakehouse when it does not exists
 1. Inspect DBTSource's dbo customers, products and orders through SQL or
    OneLake, not Spark: columns, counts, a small sample, key uniqueness, orphan
    order keys and total sales (quantity × product unit_price). Stop if the
