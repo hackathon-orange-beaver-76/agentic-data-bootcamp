@@ -118,22 +118,7 @@ that must be restored after a Codespaces rebuild.
 Stop on blockers; do not hide failures or claim untested components work.
 ````
 
----
 
-## 🔧 What changed vs. the original prompt (for facilitators)
-
-| Original (local Windows machine) | Codespace version |
-|---|---|
-| Generic "this machine" | Tells Copilot it runs in a Linux dev container with sudo and no browser |
-| Install methods not specified | Linux-only installs (apt/npm/pip/official scripts), never PowerShell/winget, non-interactive flags |
-| Browser-based logins | **Device code** sign-in for Azure, Fabric and GitHub |
-| Any account | Explicitly uses the **lab account** (Entra ID Username + TAP) |
-| `gh auth login` | Reuses the codespace's built-in `GITHUB_TOKEN` first |
-| Python 3.13 install | Side-by-side install (deadsnakes/pyenv/uv), venv in the workspace as `.venv` |
-| MCP config location unspecified | Configures `.vscode/mcp.json` and `~/.copilot/mcp-config.json`, prefers remote MCP servers (no Docker) |
-| — | Asks Copilot to report changed files and what to reload |
-
----
 
 ## ✅ Done when
 - [ ] Copilot shows the final status table
