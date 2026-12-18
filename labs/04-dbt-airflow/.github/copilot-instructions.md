@@ -65,22 +65,16 @@ give the success check and the next challenge.
 
 ## Airflow (Challenge 5)
 
-- Create the connection with `POST /v1/connections`: type `DataBuildToolJob`,
-  method `DataBuildToolJob.Actions`, `WorkspaceIdentity` credentials and
-  `allowUsageInUserControlledCode: true`. It uses no compute.
-- Create `dbt_lab_airflow` with `POST /v1/workspaces/{id}/apacheAirflowJobs`.
-  Creating it starts the environment; don't stop it before the run.
-- Write `dags/schedule_dbt_lab.py` from the
-  [scheduled DAG template](../skills/dbt-authoring-cli/references/lakehouse-airflow.md#scheduled-dag-template)
-  and upload it with
-  `PUT /v1/workspaces/{id}/apacheAirflowJobs/{itemId}/files/dags/schedule_dbt_lab.py?beta=true`
-  (`application/octet-stream`). Read it back.
-- Only the participant can attach the connection: **dbt_lab_airflow →
-  Connections → All available connections → +**. There's no API for it. The
-  DAG waits up to 15 minutes for the attachment.
-- Before the upload, save the dbt run IDs. Afterwards, poll
-  `files/dags/_results/schedule_dbt_lab.json?beta=true` and the dbt runs.
-  Success: one new run, Completed, with six models and six tests passing.
-- Always clean up, even after failure: the DAG pauses itself, the dbt run is
-  terminal, then `POST .../environment/stop?beta=true` and poll
-  `GET .../environment?beta=true` until `Stopped` (about 6 minutes).
+- Read the [Airflow guide](../skills/dbt-authoring-cli/references/lakehouse-airflow.md#orchestrate-the-existing-native-job)
+  from this checkout. Use its `Notebook.Actions` connection payload with
+  `WorkspaceIdentity` and `allowUsageInUserControlledCode: true`. Use the part
+  after `agentic-data-labuser-` as the suffix. No SPN, secret or notebook.
+- Create or reuse `dbt_lab_airflow`. Wait for the participant to attach the
+  connection in Fabric. Verify the binding on the item, not just the global
+  connection list, **before** uploading anything.
+- Follow the [scheduled DAG template](../skills/dbt-authoring-cli/references/lakehouse-airflow.md#scheduled-dag-template).
+  Only the DAG submits a build: use `MSFabricRestConnection` and the dedicated
+  dbt execute URL, not `MSFabricRunJobOperator` or a manual run.
+- Match the scheduled task's dbt run ID with the one new instance and check
+  its OneLake results. On failure or interruption, inspect existing runs,
+  never resubmit. Verify the DAG paused, dbt is idle and Airflow is Stopped.

@@ -115,180 +115,111 @@ values. Never solve a small lab load by dropping existing tables.
 
 ## Orchestrate the existing native job
 
-Use the Fabric Airflow provider to trigger the **native dbt job**, not a local
-dbt CLI subprocess. Attach an authorized Fabric connection to the Airflow item.
-For Fabric-managed connections, use its connection **GUID**, not its display
-name; ordinary Airflow UI connection IDs are a different resolution path.
-Enable triggers in the Airflow environment before using `deferrable=True`.
+### Before the browser step
+
+1. Resolve `dbt_lab_job` in the participant's workspace. Check the Challenge 3
+   build, native scheduling off, and no active build or model refresh. Do not
+   start another build from the CLI.
+2. Create or reuse the [Notebook connection](#api-preparation-and-permission-boundaries).
+   Keep its **GUID**. The connector supplies workspace identity authentication;
+   the target remains `dbt_lab_job`. Do not create a notebook.
+3. Create `dbt_lab_airflow` only if absent: `POST /v1/workspaces/{workspaceId}/apacheAirflowJobs`
+   with `{"displayName":"dbt_lab_airflow"}`. Creation starts compute. Keep the
+   default Starter pool. Do not change pool settings or enable triggerers.
+4. Give the participant the exact connection name and
+   `https://app.fabric.microsoft.com/groups/{workspaceId}/apacheairflowprojects/{airflowId}`.
+   Wait for **Explorer → Connections → All available connections → +**.
+
+### After the browser step
+
+Use `GET /v1/workspaces/{workspaceId}/items/{airflowId}/connections` to
+confirm the exact connection GUID, following pagination. If not yet visible,
+allow for propagation and check again. Do not upload without a match.
+
+Below, `{airflow}` means `/v1/workspaces/{workspaceId}/apacheAirflowJobs/{airflowId}`.
+List `GET {airflow}/files?rootPath=dags&beta=true` and check `_results` if
+present. If the DAG or its result already exists, inspect it and resume
+monitoring only. Never overwrite it, rename the DAG to retry, or trigger it
+manually. For a fresh run, check `GET {airflow}/environment?beta=true`. If
+Stopped, request `POST {airflow}/environment/start?beta=true` once. Wait for
+`Started`. Recheck for active work and record **all** existing instance IDs
+from `GET /v1/workspaces/{workspaceId}/items/{dbtJobId}/jobs/instances`.
 
 ### Scheduled DAG template
 
-Challenge 5 uses this DAG. Upload it while the environment runs, then have the
-participant attach the connection:
+Generate `dags/schedule_dbt_lab.py` for Fabric Airflow 2.10.5 using the three
+resolved GUIDs (connection, workspace, **dbt job**, not Airflow item).
 
-- `wait_for_connection` waits up to 15 minutes for the attachment, so the
-  upload and the browser click can happen in either order.
-- `is_paused_upon_creation=False` with `@once` runs once as a **scheduled**
-  run as soon as Airflow parses the file; no unpause or manual trigger is needed.
-- `pause_and_record` runs even after a failure. It pauses the DAG and writes
-  `dags/_results/<dag_id>.json`, which Copilot reads through the files API.
+1. DAG `schedule_dbt_lab`: `schedule="@once"`, fixed past UTC start date,
+   `catchup=False`, `max_active_runs=1`, `is_paused_upon_creation=False`.
+   One `PythonOperator`, task `run_dbt_build`, `retries=0`, 30-minute timeout.
+   Run all I/O inside the task, never when importing the DAG.
+2. Require `context["dag_run"].run_type == "scheduled"`. Create `_results`
+   beside `__file__` and open `_results/schedule_dbt_lab.json` in exclusive
+   creation mode (`"x"`) before submitting. If already present, fail without
+   submitting. Record the Airflow run ID and type. Keep this file on failure.
+3. In the synchronous task use `asyncio.run` for the Fabric calls. Import
+   `MSFabricRestConnection` from `airflow.providers.microsoft.fabric.hooks.connection.rest_connection`
+   and `AsyncRetrying`, `stop_after_attempt` from `tenacity`. Construct
+   `client = MSFabricRestConnection(connection_id, tenacity_retry=AsyncRetrying(stop=stop_after_attempt(1), reraise=True))`.
+   The provider handles authentication; never extract tokens. In `finally`,
+   `await client.close()` if created.
+4. Use `await client.request(method, url, "https://api.fabric.microsoft.com/.default", allow_redirects=False, timeout=60)`.
+   **POST once, no body** to
+   `https://api.fabric.microsoft.com/v1/workspaces/{workspaceId}/dataBuildToolJobs/{dbtJobId}/jobs/execute/instances`.
+   Do not use `MSFabricRunJobOperator`, the generic scheduler POST or a second
+   endpoint on error. Require `reply["status_code"] == 202`. Read
+   `reply["headers"]` case-insensitively. Parse the last path segment of
+   `Location` as a UUID and save it as `dbt_run_id` in the result immediately.
+5. Wait at least `Retry-After` seconds (default 60). GET
+   `https://api.fabric.microsoft.com/v1/workspaces/{workspaceId}/items/{dbtJobId}/jobs/instances/{dbt_run_id}`.
+   Poll `reply["body"]["status"]` every 30 seconds or longer if directed
+   while `NotStarted` or `InProgress`. Only `Completed` succeeds. Fail the task
+   on any other outcome, missing ID, timeout or exception.
+6. In the task's `finally`, pause with `DagModel.get_dagmodel("schedule_dbt_lab").set_is_paused(is_paused=True)`
+   from `airflow.models.dag`. Finish the result file with `run_type`,
+   `dag_run_id`, `dbt_run_id`, `status`, `dag_paused`, `run_dbt_build` (`success` or `failed`) and
+   any safe error code. Preserve failures: never return from `finally` or use
+   an unconditional successful `all_done` leaf. Never save request headers.
 
-```python
-import json
-import os
-from datetime import datetime, timedelta, timezone
+### Upload, verify and stop
 
-from airflow import DAG
-from airflow.exceptions import AirflowNotFoundException
-from airflow.hooks.base import BaseHook
-from airflow.models.dag import DagModel
-from airflow.operators.python import PythonOperator
-from airflow.providers.microsoft.fabric.operators.run_item import MSFabricRunJobOperator
-from airflow.sensors.python import PythonSensor
+- Syntax-check without importing Airflow locally. PUT the UTF-8 file as
+  `application/octet-stream` to `{airflow}/files/dags/schedule_dbt_lab.py?beta=true`.
+  GET the same path and compare bytes. Airflow schedules the run on import.
+- Poll `{airflow}/files/dags/_results/schedule_dbt_lab.json?beta=true` and
+  the dbt instance list until the task writes its final outcome. A missing
+  file can return HTTP 500: check the directory listing and **Monitor DAG**
+  for import errors. A green DAG alone isn't proof.
+- Require a scheduled, successful task and a paused DAG. Match `dbt_run_id`
+  to the **only** new instance, `Completed`. Fabric may label it `Manual`;
+  use Airflow's `run_type` for the schedule. Read that run's OneLake
+  `{workspaceId}/{dbtJobId}/Output/{dbt_run_id}/target/run_results.json`.
+  Require exactly six `model.*` results with `success` and six `test.*` with
+  `pass`. Never substitute Challenge 3's result.
+- Even after failure, check for remote work: an Airflow timeout doesn't
+  cancel dbt. Wait for terminal runs. Confirm the DAG is paused if created;
+  if necessary guide the participant through **Monitor DAG**. Once Started
+  and idle, POST `{airflow}/environment/stop?beta=true` once and poll the
+  environment until `Stopped`. Recheck no active dbt runs. Report any
+  missing evidence or cleanup failure; never retry the build.
 
-DAG_ID = "schedule_dbt_lab"
-CONNECTION_ID = "<connection-guid>"
-WORKSPACE_ID = "<workspace-guid>"
-DBT_JOB_ID = "<dbt_lab_job-guid>"
-RESULT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_results", f"{DAG_ID}.json")
+### Runtime evidence (2026-12-18)
 
+In a trial workspace, **Notebook** appeared in the Airflow connection picker;
+the code-first `DataBuildToolJob` connection did not. The attached Notebook
+GUID worked with the provider 0.1.1 REST client and the dedicated dbt API:
+one scheduled build, six successful models and six passing tests. This was
+not a timing test on F2. The identity had Contributor; the
+[execute API](https://learn.microsoft.com/en-us/rest/api/fabric/databuildtooljob/background-jobs/run-on-demand-execute)
+documents Member. Report `MissingMinimalPermissions` to the organizer;
+never elevate roles.
 
-def connection_attached():
-    try:
-        BaseHook.get_connection(CONNECTION_ID)
-        return True
-    except AirflowNotFoundException:
-        return False
-
-
-def pause_and_record(**context):
-    dag_run = context["dag_run"]
-    DagModel.get_dagmodel(DAG_ID).set_is_paused(is_paused=True)
-    result = {
-        "dag_run_id": dag_run.run_id,
-        "run_type": str(dag_run.run_type),
-        "finished_utc": datetime.now(timezone.utc).isoformat(),
-        "tasks": {ti.task_id: str(ti.state) for ti in dag_run.get_task_instances() if ti.task_id != "pause_and_record"},
-        "dag_paused": True,
-    }
-    os.makedirs(os.path.dirname(RESULT_FILE), exist_ok=True)
-    with open(RESULT_FILE, "w", encoding="utf-8") as handle:
-        json.dump(result, handle, indent=2)
-
-
-with DAG(
-    dag_id=DAG_ID,
-    schedule="@once",
-    start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
-    catchup=False,
-    max_active_runs=1,
-    is_paused_upon_creation=False,
-    dagrun_timeout=timedelta(minutes=60),
-    default_args={"retries": 0},
-) as dag:
-    wait_for_connection = PythonSensor(
-        task_id="wait_for_connection",
-        python_callable=connection_attached,
-        poke_interval=30,
-        timeout=15 * 60,
-        mode="poke",
-    )
-    run_dbt_build = MSFabricRunJobOperator(
-        task_id="run_dbt_build",
-        fabric_conn_id=CONNECTION_ID,
-        workspace_id=WORKSPACE_ID,
-        item_id=DBT_JOB_ID,
-        job_type="DataBuildToolJob",
-        wait_for_termination=True,
-        deferrable=False,
-        timeout=1500,
-        check_interval=30,
-        execution_timeout=timedelta(minutes=30),
-    )
-    pause = PythonOperator(
-        task_id="pause_and_record",
-        python_callable=pause_and_record,
-        trigger_rule="all_done",
-    )
-
-    wait_for_connection >> run_dbt_build >> pause
-```
-
-Upload with `PUT /v1/workspaces/{id}/apacheAirflowJobs/{itemId}/files/dags/schedule_dbt_lab.py?beta=true`
-(`Content-Type: application/octet-stream`) and read it back with `GET` on the
-same path. Read the result from `files/dags/_results/schedule_dbt_lab.json`.
-A `@once` run is consumed even when it fails: to retry, upload the template
-again with a new `DAG_ID` rather than triggering a manual run.
-
-The published Fabric provider **0.1.1** documents
-`job_type="DataBuildToolJob"` (alias `DBT`) for native dbt jobs;
-do not reject it based on the older REST `jobType=Execute` example. These values
-are version/surface-specific: inspect the deployed provider and job definition
-when troubleshooting a mismatch. Do not silently try multiple run requests,
-which can duplicate execution.
-
-Do not treat a portal generator value such as `DBTItems` as interchangeable
-with the published provider's values. Inspect the provider installed in the
-actual Fabric runtime and obtain a real task/run result before claiming that
-the DAG works.
-
-Creating the Airflow item **automatically starts compute**. Observed StarterPool
-settings were Small, five nodes and OneHourInactivity; inspect actual settings
-rather than promising a specific auto-pause delay. Keep the environment running
-for the run: stopping took about 6 minutes and starting a Stopped environment
-about 10 minutes before DAGs ran. `is_paused_upon_creation` does not pause an
-existing DAG, and a consumed `@once` run never repeats. Leave native dbt
-scheduling disabled. After terminal task and native-job outcomes, verify the
-DAG is paused and the environment is Stopped. An Airflow timeout does not prove
-a remote run ended.
-
-The portal's **Run DAG / Trigger DAG** action creates a manual run and is not
-an alternative to observing the `@once` schedule.
-
-Workspace identity guidance requires **Allow Code-First Artifacts** when
-creating the Fabric connection (it cannot be changed later) and attaching that
-connection to the Airflow item. Fabric Connections are on by default unless
-the job uses Git sync or overrides the reserved `AZURE_CLIENT_ID`,
-`AZURE_TENANT_ID` and `AZURE_AUTHORITY_HOST`. Check the specific execute
-endpoint's role requirements; do not assume a generic Contributor statement
-satisfies every endpoint. Do not enable a tenant-wide API setting on behalf of
-a participant without administrator approval.
-
-### Runtime evidence (DBTTest2, 2026-12-17)
-
-A trial workspace ran the challenge route through the public APIs: dbt passed
-(six models, six tests, 6423.00), then an Airflow item with an **unattached**
-code-first workspace-identity connection ran a `@once` DAG with
-`is_paused_upon_creation=False`:
-
-- Runtime: Airflow 2.10.5, `apache-airflow-providers-microsoft-fabric` 0.1.1,
-  `apache-airflow-providers-microsoft-azure` 12.0.0, `azure-identity` 1.19.0,
-  Python 3.12. The secrets backend is
-  `airflow.providers.microsoft.fabric.secrets.fabric_secret_backend.FabricSecretBackend`.
-- The DAG ran as run type `scheduled` once the environment started, with no
-  unpause or UI trigger. A final `all_done` task paused the DAG through
-  `DagModel.set_is_paused` and wrote JSON next to the DAG, which the files API
-  returned. The files API also works while the environment is Stopped.
-- `BaseHook.get_connection(<guid>)` raised `AirflowNotFoundException: The
-  conn_id ... isn't defined`, and `MSFabricRunJobOperator` failed with
-  `Connection '<guid>' not found`. No dbt run started.
-- DAG code cannot fall back to the identity: `AZURE_CLIENT_ID` is all zeros,
-  so every `azure-identity` credential failed with `AADSTS700038`. Attaching
-  the connection in the UI is required, and no attach API was found: the item
-  connections API returned an empty list and the item definition has no
-  connection fields.
-- Environment-settings GET returned HTTP 500; stop returned HTTP 400 while the
-  environment was `Starting`.
-
-The [template above](#scheduled-dag-template) was then uploaded to the
-**running** environment, still without attaching the connection. The DAG was
-parsed and its scheduled run started within about a minute of the upload.
-`wait_for_connection` timed out after 15 minutes, `run_dbt_build` was
-`upstream_failed`, the DAG paused itself and the files API returned the result
-file. No dbt run started, and the environment was stopped afterwards.
-
-Not yet verified end to end: attaching while the environment runs, and a
-scheduled dbt build under the workspace identity.
+`conn_id ... isn't defined` can mask a `FabricSecretBackend` authentication
+error. Check attachment and the first error in **Monitor DAG**. `AADSTS700038`
+with an all-zero client ID occurred before submission; don't override reserved
+identity variables. A separate generic scheduler run reached dbt but failed
+with `UserAccessTokenException`. Check job history before taking any action.
 
 ## API preparation and permission boundaries
 
@@ -297,23 +228,22 @@ Do not treat all Airflow preparation as administrator-only:
 | Action | Documented requirement / verified outcome |
 |---|---|
 | Create an Airflow item | Contributor; supported by the [create API](https://learn.microsoft.com/en-us/rest/api/fabric/apacheairflowjob/items/create-apache-airflow-job). Creation can start compute. |
-| Create a code-first connection | Signed-in caller with `Connection.ReadWrite.All`; the payload below was accepted and read back in the fresh participant account. |
+| Create a code-first connection | Signed-in caller with `Connection.ReadWrite.All`; verify the returned connection before starting compute. |
 | Grant workspace access to its identity | Member or Admin, per [Add Workspace Role Assignment](https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/add-workspace-role-assignment). Contributor cannot grant it. |
 | Attach a Fabric connection | The [workspace-identity guide](https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-workspace-identity#add-connections-to-your-airflow-job) documents the item's **All available connections → +** UI. No public attachment API was established in this rehearsal. |
 
-First list existing connections, following pagination. Reuse an exact compatible
-connection rather than creating duplicates. For a new connection, discover its
-creation method and parameters with `GET /v1/connections/supportedConnectionTypes`;
-the observed dbt method is `DataBuildToolJob.Actions` with no parameters.
+List `GET /v1/connections`, following pagination. Replace `<suffix>` with the
+full workspace name after `agentic-data-labuser-`. Reuse only an exact match
+on name, type, authentication and code-first access. Stop on conflicts.
 Use `POST https://api.fabric.microsoft.com/v1/connections`:
 
 ```json
 {
   "connectivityType": "ShareableCloud",
-  "displayName": "dbt_lab_workspace_identity",
+  "displayName": "dbt_lab_<suffix>",
   "connectionDetails": {
-    "type": "DataBuildToolJob",
-    "creationMethod": "DataBuildToolJob.Actions",
+    "type": "Notebook",
+    "creationMethod": "Notebook.Actions",
     "parameters": []
   },
   "privacyLevel": "Organizational",
@@ -327,8 +257,9 @@ Use `POST https://api.fabric.microsoft.com/v1/connections`:
 }
 ```
 
-Read back `GET /v1/connections/{connectionId}` and verify the authentication
-kind and code-first flag. This [documented connection API](https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/create-connection)
+Read back `GET /v1/connections/{connectionId}` and verify `connectionDetails.type`,
+`credentialDetails.credentialType` and `allowUsageInUserControlledCode`.
+This [documented connection API](https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/create-connection)
 needs no client secret. A successful creation/test is **not** proof of
 attachment, target execution rights, or access through the source shortcut.
 
@@ -338,8 +269,7 @@ Lakehouse with **Read** plus **Read all with Apache Spark**, or equivalent
 existing authorization; SQL-only read access is insufficient. See
 [Lakehouse sharing](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sharing).
 Confirm the tenant permits that identity to call Fabric public APIs; do not
-change the tenant setting from a participant session. Retain the stopped-item
-handover until authorization, attachment, monitoring and shutdown are ready.
+change the tenant setting from a participant session.
 
 ### Isolated trial rehearsal
 

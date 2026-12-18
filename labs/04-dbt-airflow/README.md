@@ -17,8 +17,6 @@ leave **Autopilot** and **Allow all** on in this event codespace.
 
 The route targets 50 minutes after pre-work. Option A's bundled-skill reuse has
 been validated; creating skills or researching with Learn MCP can take longer.
-Challenge 5 has been rehearsed up to the browser attach; the attached scheduled
-build has not yet been verified end to end.
 
 ## Prerequisites
 

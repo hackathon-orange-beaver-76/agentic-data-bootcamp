@@ -19,8 +19,9 @@ Follow the [Lab 04 route](../labs/04-dbt-airflow/challenges/README.md) and compa
 | [5: Airflow](../labs/04-dbt-airflow/challenges/challenge-5-airflow-schedule.md) | The DAG's result file shows one **scheduled** `@once` run with `run_dbt_build` successful, and `dbt_lab_job` has exactly one additional successful build (6 models, 6 tests). The DAG has **paused itself**, the environment is **Stopped**, and no dbt run remains active. |
 
 In [Challenge 5, step 2](../labs/04-dbt-airflow/challenges/challenge-5-airflow-schedule.md#2-attach-the-connection),
-open **dbt_lab_airflow → All available connections** and select **+** next to `dbt_lab_<suffix>`
-within 15 minutes. Tell Copilot you attached it and run the final monitoring and shutdown prompt.
+open **dbt_lab_airflow → Explorer → Connections → All available connections**
+and select **+** next to `dbt_lab_<suffix>` (type **Notebook**). Paste the
+second prompt only after attachment. The DAG schedules itself; don't click **Run DAG**.
 
 Record actual workspace/item IDs, job run IDs and terminal outcomes, never tokens
 or TAPs. A saved definition, uploaded DAG or HTTP 202 is not proof of success.
@@ -44,15 +45,12 @@ substituting sample data, a manual Airflow run or an unverified visual.
 * **Direct Lake refresh or filtering fails:** verify the physical table mappings,
   model-owner source access and the two active single-direction relationships.
   Do not switch to Import mode to disguise a missing Direct Lake check.
-* **`wait_for_connection` failed or the log says `conn_id ... isn't defined`:**
-  the connection exists but is not attached to `dbt_lab_airflow`. Select **+**
-  next to it under **All available connections**; there is no API for this
-  step. The DAG paused itself without starting dbt, so upload the template
-  again under a new DAG ID rather than triggering it manually.
-* **Airflow cannot import the DAG or cannot execute dbt:** check **Monitor
-  DAG** for import errors. Access denied means the workspace identity lacks
-  access to `dbt_lab_job` or DBTSource; user access does not prove it.
-* **Airflow times out or fails:** the DAG pauses itself. Inspect the remote dbt
-  run and wait for a terminal state or cancel that owned run through a
-  supported route. Stop Airflow and verify **Stopped** even after failure. A
-  task timeout does not prove that the remote job stopped.
+* **`conn_id ... isn't defined`:** check the attached GUID and the first error
+  in **Monitor DAG**. `AADSTS700038` with an all-zero client ID means the
+  worker couldn't authenticate to fetch the connection, not that it's missing.
+* **`UserAccessTokenException`:** check which endpoint the DAG used. The
+  provider's generic scheduler created a failed instance in rehearsal. The
+  dedicated `dataBuildToolJobs` execute endpoint completed the build.
+* **Airflow times out or fails:** inspect the existing dbt runs. An Airflow
+  timeout doesn't stop a remote job. Wait for terminal status, verify the DAG
+  is paused and stop Airflow. Confirm **Stopped**. Don't trigger another build.

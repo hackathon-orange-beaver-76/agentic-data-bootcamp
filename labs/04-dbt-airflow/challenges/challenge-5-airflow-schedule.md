@@ -1,75 +1,54 @@
-# Challenge 5 - Schedule with Airflow, then switch it off
+# Challenge 5 - Schedule one dbt build with Airflow
 
 **15 minutes · workshop clock 35–50**
 
-## Why
+In your Codespace, open `labs/04-dbt-airflow` as the folder. Paste these
+two prompts into the **same Copilot Chat**, with the Fabric step in between.
 
-Airflow orchestrates the **existing native dbt job**. You prove one scheduled
-build, not just a saved DAG, and then stop the environment.
-
-Airflow runs dbt as your **workspace identity**, so your own access proves
-nothing. Organizers give that identity read access to **DBTSource**. Don't grant
-roles or change workspace settings.
-
-## 1. Create the Airflow job and its DAG
-
-Start when no dbt build or model refresh is running.
+## 1. Prepare Airflow
 
 ```text
-Use the dbt skills and my workspace. Check that no dbt run or model refresh is
-active, then save the current dbt_lab_job run IDs.
-Create or reuse the connection dbt_lab_<my workspace suffix>: dbt Job,
-workspace identity, code-first access allowed. Give me its GUID.
-Create or reuse dbt_lab_airflow on the Starter pool. Don't stop it.
-Write dags/schedule_dbt_lab.py from the scheduled DAG template with my
-connection GUID, workspace ID and dbt_lab_job ID. Show it, upload it and read
-it back. Then tell me to attach the connection.
+Read .github/copilot-instructions.md and the Airflow section of
+skills/dbt-authoring-cli/references/lakehouse-airflow.md.
+Confirm Challenge 3 passed in my workspace and no build or refresh is active.
+Create or reuse dbt_lab_<suffix> as a Fabric Notebook connection with
+Workspace identity and Allow Code-First Artifacts enabled.
+Verify it and keep its GUID. Create or reuse dbt_lab_airflow on the default
+Starter pool. Give me the Fabric link and exact connection name, then wait
+for me. Do not upload a DAG or run dbt yet.
 ```
 
 ## 2. Attach the connection
 
-This is the only browser step; there's no API for it.
+1. Open Copilot's link with your **lab account**. In **dbt_lab_airflow**, select
+   **Explorer → Connections → All available connections**.
+2. Select **+** beside the name Copilot gave you. Confirm it appears under
+   the job's connections. **Notebook** is the connection type; you don't
+   create a notebook.
 
-1. Open **dbt_lab_airflow** in your workspace.
-2. In its connections panel, under **All available connections**, select **+**
-   next to `dbt_lab_<suffix>`.
+If it's missing, check **Settings → Environment configuration → Enable Fabric
+connections**. If off, turn it on and select **Apply**. Refresh and reopen
+**Connections**. Don't select **Run DAG**.
 
-The DAG is already running and waits up to 15 minutes for this.
-
-## 3. Watch the scheduled run, then shut down
+## 3. Schedule, verify and stop
 
 ```text
-I attached the connection. Poll the DAG's result file and the dbt_lab_job
-runs. Show the scheduled run, the one new dbt run, its six models and six
-tests. Then stop dbt_lab_airflow and wait until it's Stopped, even after a
-failure.
+I attached the connection. Verify its GUID on dbt_lab_airflow and wait for
+Started. Save the current dbt_lab_job run IDs. Follow "Scheduled DAG template"
+in skills/dbt-authoring-cli/references/lakehouse-airflow.md. Upload and read
+back schedule_dbt_lab.py once. Only the @once DAG may start dbt. Use the
+attached connection and the dedicated dataBuildToolJobs execute endpoint.
+Match the scheduled DAG result to exactly one new dbt run. Show its ID,
+status and model/test counts from that run's OneLake run_results.json.
+Even on failure, check for active dbt runs, wait for them to finish and
+stop dbt_lab_airflow. Verify Stopped. Never retry the build or change roles.
 ```
 
-## See that it worked
+**Done:** one scheduled run, **6 successful models / 6 passing tests**, DAG
+**Paused**, Airflow **Stopped**, no active dbt run.
 
-- The result file shows a **scheduled** run, `run_dbt_build` **success** and
-  the DAG **paused**.
-- `dbt_lab_job` has exactly **one new run**: Completed, six models and six tests.
-- The environment is **Stopped** and no dbt run is active.
+**Stuck or interrupted?** Ask Copilot to check the existing run and stop
+Airflow safely without submitting another build. Share the first error from
+**Monitor DAG** with the organizer, not credentials.
 
-Typical times: stopping takes about 6 minutes, the dbt build about 4.5. Starting
-a Stopped environment takes about 10 minutes, so don't stop it before the run.
-
-## If it fails
-
-| Symptom | Cause and fix |
-|---|---|
-| `wait_for_connection` failed | The connection wasn't attached in 15 minutes. The DAG paused itself and no dbt ran. Attach it, then ask Copilot to upload the template again as `schedule_dbt_lab_2`. |
-| `conn_id ... isn't defined` | Same cause: the connection is available but not attached to this Airflow job. |
-| `run_dbt_build` failed with access denied | The workspace identity can't run `dbt_lab_job` or read DBTSource. Ask the organizer. |
-| No result file after 15 minutes | Open **Monitor DAG** in the Airflow job and give Copilot any import error. |
-
-**F2 warning:** Airflow's documented default use is **10 CUs**, versus F2's 2,
-and it overlaps with the dbt build it triggers. Don't add nodes or retry
-throttled runs; follow [F2 safety](README.md#work-safely-on-your-f2).
-
-**Think:** why doesn't an Airflow task timeout guarantee that remote dbt compute
-stopped?
-
-**Finished?** Try [optional extensions](optional-extras.md) only after a verified
-shutdown. They are outside the 50-minute workshop.
+**Next:** [Optional extensions](optional-extras.md) after shutdown.
